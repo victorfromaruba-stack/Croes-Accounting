@@ -1822,11 +1822,14 @@ const CroesApp = {
       snap.forEach(doc => {
         const x = doc.data();
         d.insertAdjacentHTML('beforeend',
-          '<div class="mini-card" onclick="CroesApp.openClientDetail(\''+this.sanitize(x.email)+'\')">'+
+          '<div class="mini-card">'+
           '<div class="mini-head"><div class="avatar">'+this.sanitize((x.name||'?').substring(0,2).toUpperCase())+'</div>'+
           '<div style="overflow:hidden"><div class="cell-name">'+this.sanitize(x.name)+'</div>'+
           '<div class="cell-sub">'+this.sanitize(x.email)+'</div></div></div>'+
           '<span class="pill ok">'+this.sanitize(x.status||'Active')+'</span></div>');
+        const card = d.lastElementChild;
+        card.dataset.email = x.email;
+        card.addEventListener('click', () => this.openClientDetail(x.email));
       });
     });
   },
